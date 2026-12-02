@@ -88,9 +88,5 @@ This is a vision to realize. The owner wants their own drum machine for classic 
 - Kick is the focused sound on first launch.
 - Swing defaults to 50% (straight).
 - Mute applies to the whole project, so a muted sound stays muted across pattern switches.
-- The minimum supported iPadOS is 17.
+- The minimum supported iPadOS is 17. Performance is verified on an iPad 10th generation (A14).
 - The status line sits under the pattern pads and reads READY when nothing needs attention.
-
-## Open Questions
-
-- What is the GitHub repo name? It sets the app's web address (the Vite `base` path).

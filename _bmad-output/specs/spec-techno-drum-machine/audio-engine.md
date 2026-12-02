@@ -12,7 +12,7 @@ These requirements come from the sound engineer's review. Anyone building the en
 - Audio starts inside a user tap, so Play also unlocks audio.
 - The hardware silent switch mutes web audio. Work around it and show a visible hint on screen.
 - Bluetooth headphones add 150–250 ms of latency. Takes are safe because switches land on the bar, but tapping in steps feels late. Show a hint about it.
-- Test 12 voices with Drive on at once on an A12-era iPad. Use precomputed noise buffers and keep the number of audio nodes per hit small.
+- Test 12 voices with Drive on at once on the test iPad (10th generation, A14). Use precomputed noise buffers and keep the number of audio nodes per hit small.
 
 ## Synthesis
 - All 12 sounds are generated in code, with no samples. This keeps the design original, makes every knob a real parameter, and lets an export sound exactly like playback.

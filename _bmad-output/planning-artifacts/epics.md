@@ -1,6 +1,6 @@
 ---
-status: draft
-stepsCompleted: [1, 2]
+status: final
+stepsCompleted: [1, 2, 3, 4]
 inputDocuments:
   - _bmad-output/specs/spec-techno-drum-machine/SPEC.md
   - _bmad-output/specs/spec-techno-drum-machine/layout.md
@@ -55,7 +55,7 @@ NFR2: Every control appears exactly once. Everything fits without scrolling at 1
 NFR3: Timing is sample-accurate on the audio clock, with no audible drift, including while recording in a background tab.
 NFR4: An exported WAV matches what you hear on playback (deterministic synthesis, seeded noise).
 NFR5: No harsh clipping: soft clipper, then a limiter at −1 dBFS on the master. That holds even with 12 voices, Drive and Accent all on.
-NFR6: 12 simultaneous voices with Drive on play without dropouts on an A12-era iPad.
+NFR6: 12 simultaneous voices with Drive on play without dropouts on the test device, an iPad 10th generation (A14).
 NFR7: Supported platforms are current desktop Chromium and Safari, and iPad Safari 17+ as a home-screen app.
 NFR8: Every sound's knob ranges cover both Detroit and Berlin. For example, Kick Decay runs from 40 ms to 2 s.
 NFR9: The design is original, with no Roland names, logos or samples.
@@ -80,7 +80,7 @@ NFR12: Export memory stays bounded on iPad (chunked rendering) for takes up to 2
 - **Audio:** `platform/audio` owns the context. `unlockAudio()` runs in every sound-making tap, `navigator.audioSession.type='playback'` is set with a silent `<audio>` fallback, and the context resumes after `interrupted` (AD-13).
 - **Export:** renders from a frozen snapshot in 32-bar chunks with 2 s of pre-roll, streamed into a WAV Blob, then shared via `navigator.share` with an `<a download>` fallback (AD-10, AD-18).
 - **PWA:** vite-plugin-pwa with `registerType: 'prompt'`, no prompt UI and no `skipWaiting`. A new version activates on the next launch (AD-16).
-- **Deploy:** a GitHub Actions workflow on `main` runs lint, svelte-check, Vitest and the build, then deploys to GitHub Pages. Vite `base` is `/<repo>/`. The repo name is still undecided (AD-16).
+- **Deploy:** a GitHub Actions workflow on `main` runs lint, svelte-check, Vitest and the build, then deploys to GitHub Pages. Vite `base` is `/drummer/` (repo `Franknoisemaker/drummer`) (AD-16).
 - **Tests:** Vitest unit tests for actions, `planHits` and migrations, plus scheduler tests with a fake clock. Audio is verified by listening on devices.
 - The Stitch prototype code is a visual reference only. Its timing code is never reused (AD-4, AD-15).
 
@@ -178,10 +178,11 @@ So that every later story can be tried on my laptop and installed on my iPad fro
 **When** the GitHub Actions workflow runs
 **Then** it runs lint, `svelte-check`, Vitest and `vite build` in that order, and deploys to GitHub Pages only if all of them pass
 **And** it uses actions/checkout v7, setup-node v7 (reading `.nvmrc`), configure-pages v6, upload-pages-artifact v5 and deploy-pages v5
-**And** Vite `base` is `/<repo>/` (the repo name must be decided before this story starts)
+**And** Vite `base` is `/drummer/`, so the app is served at https://franknoisemaker.github.io/drummer/ from the public repo `Franknoisemaker/drummer`
+**And** GitHub Pages is enabled with "GitHub Actions" as its source (it isn't enabled yet), either in repo Settings → Pages or with `configure-pages` `enablement: true`
 
 **Given** the deployed address
-**When** it's opened in desktop Chromium/Safari and in iPad Safari
+**When** it's opened in current desktop Chromium and Safari, and in iPad Safari 17+ (NFR7)
 **Then** a dark (`#121214`) page shows "DRUMMER"
 **And** the PWA manifest has `display: standalone`, an app name and icons, so "Add to Home Screen" on the iPad installs an app that opens without the Safari UI
 **And** vite-plugin-pwa uses `registerType: 'prompt'` with no prompt UI and no `skipWaiting` (AD-16)
@@ -196,7 +197,7 @@ So that I immediately understand what's there before I press anything.
 
 **Given** `src/domain`
 **When** the model is implemented
-**Then** `types.ts` defines `Project`, `Pattern`, `Take` and `SavedProject`, with per-sound data keyed by `SoundId` (AD-6, AD-8)
+**Then** `types.ts` defines `Project` and `Pattern`, with per-sound data keyed by `SoundId` (AD-6, AD-8). `Take` is added in Story 3.2 and `SavedProject` in Story 2.6, when they're first needed.
 **And** `sounds.ts` lists the 12 sounds in row order, each with its color token, its deep knobs (key, label, end labels per `sounds.md`), normalized defaults for every knob including Level and Decay, and the closed-hat/open-hat choke relation
 **And** `grooves.ts` holds the 12 grooves from `grooves.md`, each as `{ pattern, tempo, swing }`, with tempos in the stated Detroit (120–135) and Berlin (130–150) ranges
 **And** `createFirstLaunchProject()` puts the grooves on pads 1–12 with pads 13–16 empty, takes Tempo and Swing from pad 1's groove, mutes nothing, sets Accent to its default and focuses Kick (FR1)
@@ -213,7 +214,7 @@ So that I immediately understand what's there before I press anything.
 **And** steps follow UX-DR4: 4 groups of 4, filled in the row color when on, dark outline when off
 **And** pads 01–12 show the has-steps dot and pad 01 shows as playing (UX-DR5)
 **And** the KICK row is tinted and the sound panel shows KICK with TUNE, ATTACK and DRIVE
-**And** labels follow UX-DR16 (uppercase labels, lowercase end labels from the registry)
+**And** labels follow UX-DR16 (uppercase labels, lowercase end labels from the registry) (NFR10)
 
 **Given** a 1180×820 viewport
 **When** the same screen renders
@@ -236,7 +237,8 @@ So that the very first click makes music.
 **When** playback runs
 **Then** hits are scheduled on `AudioContext.currentTime` with about 100 ms of lookahead, driven by the Worker tick, and never by main-thread timers (AD-4)
 **And** already-scheduled hits are never moved; changes apply from the first unscheduled step (AD-5)
-**And** a scheduler test with an injected fake clock shows no cumulative drift over 256 bars
+**And** a scheduler test with an injected fake clock shows no cumulative drift over 256 bars (NFR3)
+**And** with the tab hidden for 60 s during playback, the beat continues with no audible gaps or drift, because the Worker tick isn't throttled like main-thread timers (NFR3). This is verified in desktop Chromium and Safari.
 
 **Given** `src/platform/audio.ts`
 **When** the user taps PLAY for the first time
@@ -274,7 +276,7 @@ So that the classic grooves sound like real Detroit and Berlin techno.
 **When** the master output is measured
 **Then** peaks never exceed −1 dBFS and there is no harsh digital clipping (NFR5)
 
-**Given** an A12-era iPad
+**Given** the test iPad (10th generation, A14)
 **When** a busy groove plays with Drive on
 **Then** there are no audible dropouts over 5 minutes (NFR6). This is verified by listening on the device and recorded in the story notes.
 
@@ -490,7 +492,7 @@ So that I never lose work and never need a Save button.
 
 **Given** any project change
 **When** about 1 s passes with no further change
-**Then** the project is written to IndexedDB as one `SavedProject` record with `schemaVersion`, excluding transient state (transport, `queuedPad`, any take still being recorded) (FR2, AD-12)
+**Then** the project is written to IndexedDB as one `SavedProject` record (the type is introduced here) with `schemaVersion`, excluding transient state (transport, `queuedPad`, any take still being recorded) (FR2, AD-12)
 **And** the previous successfully written record is kept as "previous good" (AD-20)
 
 **Given** the app starts
@@ -529,3 +531,167 @@ So that a glitch or an old tab can't destroy my work.
 **Given** Vitest
 **When** the load tests run with a fake IndexedDB
 **Then** corrupt, newer-version and missing records each follow the rules above
+
+## Epic 3: Perform and record a song
+
+Switch between 16 pads live on the next bar, record a take with REC, play it back with PLAY TAKE, follow the bar counter and see take markers.
+
+### Story 3.1: Switch pads live on the next bar
+
+As a beginner,
+I want to tap another pad while the beat plays and have it start exactly on the next bar,
+So that I can perform a track like on real hardware.
+
+**Acceptance Criteria:**
+
+**Given** playback is running (`playingPattern`)
+**When** the user taps a different pad mid-bar
+**Then** `queuePattern` stores it as the transient `queuedPad`, and the pad blinks with the 600 ms queue animation until it starts (FR14, UX-DR5)
+**And** tapping another pad before then replaces the pending one
+
+**Given** a queued pad
+**When** the engine schedules step 0 of the next bar
+**Then** it locks in the switch, plays the new pad from that downbeat, and emits `patternStarted { bar, pad, at }`
+**And** `src/main.ts` (the only wiring point) dispatches `commitSwitch`, which sets `playingPad` and clears `queuedPad`; only `commitSwitch` changes `playingPad` (AD-5, AD-6, AD-19)
+**And** a pad queued after that step 0 was scheduled waits for the following downbeat (AD-17)
+
+**Given** the transport is `stopped`
+**When** the user taps a pad
+**Then** it becomes the playing pad immediately, with no queue (FR14, AD-18)
+
+**Given** the playing pad changes
+**When** the screen updates
+**Then** the grid, row knobs and sound panel show the new pad's steps and sound settings, while Tempo, Swing, Accent and Mute stay the same (CAP-6, AD-6)
+**And** pads with steps (within their length) show the dot (FR14)
+
+**Given** Vitest with a fake clock
+**When** scheduler tests run
+**Then** a switch queued mid-bar starts exactly at the next downbeat's audio time, and a switch queued inside the lookahead window of step 0 lands one bar later
+
+### Story 3.2: Record a take
+
+As a beginner,
+I want to press REC and perform pad switches that get remembered as my song,
+So that I can build a full track without any arranging screen.
+
+**Acceptance Criteria:**
+
+**Given** the REC button (an outlined red circle)
+**When** it is tapped while stopped or playing a pattern
+**Then** the transport enters `recording` at the next downbeat (starting playback if needed), the button becomes a filled red "REC" pill, and the app frame gets a 3 px record-red border (FR15, AD-18, UX-DR6, UX-DR12)
+**And** the in-progress take starts with `switches[0] = { bar: 0, pad: playingPad }`, using the `Take` type `{ lengthBars ≤ 256, switches: { bar, pad }[] }` introduced here, and the save-file version and an upgrade step are added for the new field (AD-7, AD-12)
+
+**Given** recording is running
+**When** a queued pad starts on a downbeat
+**Then** `{ bar, pad }` is appended only if the pad actually changed (AD-7)
+**And** knob, Tempo, Swing and Mute changes are not recorded (FR15)
+
+**Given** the bar counter `BAR nnn/256` in the top bar
+**When** recording runs
+**Then** it lights up and counts completed bars; otherwise it stays visible but dim (FR17)
+
+**Given** recording
+**When** the user taps STOP or bar 256 completes
+**Then** the take ends at the last completed bar and the transport goes to `stopped` (FR15)
+**And** `commitTake` replaces the previous take only if at least one bar was completed; otherwise the old take is kept
+
+**Given** a committed take
+**When** the pads render
+**Then** every pad the take uses shows a "T" corner badge (FR18, UX-DR5, AD-14)
+**And** the take is included in autosave (AD-12)
+
+**Given** Vitest
+**When** take tests run
+**Then** they cover the first-switch entry, no entry for an unchanged pad, auto-stop at 256 bars, and a zero-bar take not replacing an existing one
+
+### Story 3.3: Play the take back
+
+As a beginner,
+I want to press PLAY TAKE and hear my recorded song from the start,
+So that I can listen to the whole track I performed.
+
+**Acceptance Criteria:**
+
+**Given** the PLAY TAKE button
+**When** there is no committed take, or recording is running
+**Then** it is shown dimmed and disabled (FR16, UX-DR6)
+
+**Given** a committed take and the transport `stopped`
+**When** PLAY TAKE is tapped
+**Then** the transport enters `playingTake`, `planHits(project, take, …)` drives playback from bar 0, the pad switches happen on the recorded bars, and each switch emits `patternStarted` and lights the playing pad (FR16, AD-17, AD-18)
+**And** playback uses the pads' current contents and current Tempo, Swing, Accent and Mute (AD-7)
+**And** the bar counter shows the position
+
+**Given** take playback
+**When** the take's last bar ends, or STOP is tapped
+**Then** the transport returns to `stopped`
+
+**Given** take playback
+**When** the user taps any pad
+**Then** nothing happens (FR16)
+
+**Given** Vitest
+**When** `planHits` is called with a take
+**Then** it returns each bar's hits from the pad the take names for that bar, and none after `lengthBars`
+
+## Epic 4: Export your song
+
+Turn the take into a WAV with EXPORT then SAVE WAV, shared on iPad or downloaded on laptop.
+
+### Story 4.1: Render the take to a WAV file
+
+As a beginner,
+I want EXPORT to turn my recorded song into an audio file,
+So that the track can leave the app.
+
+**Acceptance Criteria:**
+
+**Given** the EXPORT button
+**When** there is no committed take, or recording is running
+**Then** it is disabled (FR19, AD-18)
+
+**Given** a committed take
+**When** EXPORT is tapped
+**Then** the project and take are deep-frozen at that moment, and later edits don't affect the render (AD-10)
+**And** the button shows "RENDERING nn%" with an in-button progress bar that updates as chunks finish (UX-DR6)
+
+**Given** the render
+**When** it runs
+**Then** `src/engine/render.ts` uses the same `planHits`, voice and output-chain code as live playback on an `OfflineAudioContext` (AD-10, AD-17)
+**And** it renders in 32-bar chunks, each with 2 s of discarded pre-roll so ringing sounds carry across chunk edges, and streams them into a 48 kHz / 24-bit stereo WAV Blob (NFR12)
+**And** the total length is `lengthBars × 16` steps at the current Tempo plus a 2 s tail
+
+**Given** the same take rendered twice
+**When** the two WAVs are compared
+**Then** they are sample-identical, thanks to noise seeded per `(soundId, bar, step)` (NFR4)
+**And** a Vitest case checks the WAV header (RIFF, 48 kHz, 24-bit, 2 channels) and the duration formula
+
+**Given** a 256-bar take at 60 BPM on the test iPad (10th generation, A14)
+**When** it is exported
+**Then** the render finishes without the tab crashing or reloading (NFR12). This is verified on the device and recorded in the story notes.
+**And** if rendering fails, the status line shows a plain message and the button returns to EXPORT
+
+### Story 4.2: Save or share the WAV
+
+As a beginner,
+I want to send my finished song to Files, AirDrop or a download folder,
+So that I can keep it and play it anywhere.
+
+**Acceptance Criteria:**
+
+**Given** a finished render
+**When** the button updates
+**Then** it reads "SAVE WAV" with a share icon (FR19, UX-DR6)
+
+**Given** SAVE WAV on a device where `navigator.canShare({ files })` is true (e.g. iPad)
+**When** it is tapped
+**Then** `navigator.share` opens the share sheet with the WAV inside that fresh tap (FR19, AD-18)
+
+**Given** a device without file sharing (e.g. most desktops), or a share that fails
+**When** SAVE WAV is tapped
+**Then** the WAV downloads through an `<a download>` Blob link with a clear name (e.g. `drummer-take-YYYYMMDD-HHMM.wav`)
+
+**Given** a saved or cancelled share
+**When** the step completes
+**Then** the button returns to EXPORT and the rendered Blob is released
+**And** any project edit after rendering also returns the button to EXPORT, so a stale file is never offered

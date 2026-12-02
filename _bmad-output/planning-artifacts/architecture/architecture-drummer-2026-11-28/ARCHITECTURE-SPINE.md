@@ -236,7 +236,7 @@ Only the arrows shown are allowed. Nothing imports `ui` or `main.ts`. `domain` i
 - **Prevents:** a broken install path, deploys that differ from builds, and the app reloading in the middle of a performance
 - **Rule:**
   - Every push to `main` runs lint, `svelte-check`, Vitest and the build, then deploys to public GitHub Pages.
-  - Vite `base` equals the Pages path (`/<repo>/`).
+  - Vite `base` is `/drummer/` (public repo `Franknoisemaker/drummer`, served at https://franknoisemaker.github.io/drummer/).
   - `vite-plugin-pwa` uses `registerType: 'prompt'`, with no prompt shown and no `skipWaiting`, so a new version activates on the next launch.
   - The Node version is pinned in `.nvmrc` and in `setup-node`.
 
@@ -391,22 +391,9 @@ graph LR
 | CAP-8 laptop + iPad | ui, platform, deploy | AD-1, AD-13, AD-15, AD-16 |
 | CAP-9 WAV export | engine/render, platform/share | AD-10, AD-11, AD-18 |
 
-## Open Questions
-
-- **New visible UI not yet in the spec or Stitch:**
-  - PLAY TAKE button
-  - EXPORT turning into SAVE WAV
-  - the take marker on pads
-  - the rotate-to-landscape overlay
-  - the status line
-  - dimmed steps beyond the pattern length
-
-  These go into `layout.md` and a Stitch prompt before the UI stories start.
-- **The GitHub repo name, which sets Vite `base`.** The owner creates the remote before the deploy story.
-
 ## Deferred
 
-- **AudioWorklet synthesis.** Revisit if an A12-era iPad can't handle 12 voices with Drive on.
+- **AudioWorklet synthesis.** Revisit if the test iPad (10th generation, A14) can't handle 12 voices with Drive on.
 - **MIDI clock out.** AD-4's single clock keeps it possible later.
 - **Multiple projects, project file save/load, and sync between devices.** One project per install in v1. A WAV export is the song's backup.
 - **iPad portrait use and phone.** Out of scope in the spec.
