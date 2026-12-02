@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Report: Techno Drum Machine</title>
+<style>
+:root{--bg:#f4efe6;--paper:#fffdf8;--ink:#1d1a16;--muted:#6b6257;--line:#e2d9cc;--seal:#a3201c;--seal2:#7a1512;--accent:#c2410c;--ok:#166534;--no:#991b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1e1b16;--ink:#efe8dc;--muted:#a59b8d;--line:#352f27;--seal:#c8342e;--seal2:#8f1d19;--accent:#f97316;--ok:#4ade80;--no:#f87171}}
+:root[data-theme="dark"]{--bg:#15130f;--paper:#1e1b16;--ink:#efe8dc;--muted:#a59b8d;--line:#352f27;--seal:#c8342e;--seal2:#8f1d19;--accent:#f97316;--ok:#4ade80;--no:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:32px 28px;box-shadow:0 2px 0 var(--line)}
+header{display:flex;gap:24px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:24px}
+header .t{flex:1;min-width:240px}
+.kicker{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:8px 0 6px;font-size:32px;line-height:1.15}
+.sub{color:var(--muted);margin:0}
+h2{font-size:14px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;margin:32px 0 12px;color:var(--accent)}
+ul{margin:0;padding-left:20px}
+li{margin:6px 0}
+.rej li::marker{content:"✕  ";color:var(--no)}
+.lock li::marker{content:"■  ";color:var(--ok)}
+.open li::marker{content:"?  ";color:var(--accent)}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.p{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.p b{display:block}
+.p span{color:var(--muted);font-size:14px}
+.seal{flex:none}
+footer{margin-top:28px;color:var(--muted);font-size:13px;font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<main><div class="card">
+<header>
+  <div class="t">
+    <div class="kicker">Forge report · 2026-11-28</div>
+    <h1>Techno Drum Machine</h1>
+    <p class="sub">An easy, fun drum machine for classic Detroit and Berlin techno: 808/909-style sound in an original design, built as a personal project.</p>
+  </div>
+  <svg class="seal" width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Seal: Hardened">
+    <path fill="var(--seal)" d="M100 6c9 0 13 8 22 10s17-4 24 2 4 15 10 21 16 6 19 15-5 14-4 23 10 13 7 22-12 10-16 18-1 17-8 22-16 0-24 4-11 13-21 13-14-9-22-11-17 4-24-2-4-15-10-21-16-6-19-15 5-14 4-23-10-13-7-22 12-10 16-18 1-17 8-22 16 0 24-4 11-13 21-13z"/>
+    <circle cx="100" cy="100" r="68" fill="none" stroke="var(--seal2)" stroke-width="4"/>
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#f6d7c9" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="100" y="94" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="25" fill="#fff4ec" letter-spacing="1.5">HARDENED</text>
+    <text x="100" y="118" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#f6d7c9" letter-spacing="2">FORGED · 2026</text>
+    <g fill="#fff4ec"><rect x="70" y="128" width="8" height="8"/><rect x="82" y="128" width="8" height="8" opacity=".45"/><rect x="94" y="128" width="8" height="8"/><rect x="106" y="128" width="8" height="8" opacity=".45"/><rect x="118" y="128" width="8" height="8"/></g>
+  </svg>
+</header>
+
+<p><strong>Outcome: hardened.</strong> The idea held up. Each open problem ended in a concrete decision, and a lot of scope was cut along the way. Every lock follows one rule: <em>one control does one visible thing.</em></p>
+
+<h2>Locked decisions</h2>
+<ul class="lock">
+  <li><b>No hidden functions:</b> no button combinations, shift layers or modes.</li>
+  <li><b>Beginner first:</b> learns by clicking and hearing sound immediately.</li>
+  <li><b>First launch</b> plays a classic groove. Later launches resume where you left off. Empty grid and groove picker are one button away.</li>
+  <li><b>12 sounds,</b> each with knobs that span both styles, from a short Detroit punch to a long Berlin rumble.</li>
+  <li><b>Detroit and Berlin get equal treatment</b> with no style mode. The shipped grooves cover both, and style lives in Swing, Tempo, Accent and the sound knobs.</li>
+  <li><b>Always-visible globals:</b> Tempo, Swing, Accent, Pattern length, Play/Stop. Accent has its own row in the grid.</li>
+  <li><b>Song mode:</b> 16 pattern pads, switches land on the next bar, one Record button, and the recorded take is the song. To fix it, record again.</li>
+  <li><b>Layout B+:</b> every row has Mute, Level and Decay. One focused panel holds the selected sound's deep knobs. Every control exists exactly once.</li>
+  <li><b>Responsive:</b> laptop and iPad (landscape). On touch, the per-row controls become mini-faders.</li>
+</ul>
+
+<h2>Rejected, and why</h2>
+<ul class="rej">
+  <li><b>"No good app exists":</b> irrelevant for a personal project.</li>
+  <li><b>Fill-in, flam, triplets, A/B variation:</b> cut for now.</li>
+  <li><b>Step-list arranger:</b> a second app on top of the first. Recording a live take covers arranging.</li>
+  <li><b>All knobs visible at once:</b> a wall of 60 knobs scares beginners off.</li>
+  <li><b>Two knobs per sound:</b> can't cover both Detroit and Berlin.</li>
+  <li><b>Duplicate Level/Decay in the panel:</b> two controls for one thing.</li>
+  <li><b>Phone:</b> the grid can't fit without scrolling.</li>
+</ul>
+
+<h2>Weak points still standing</h2>
+<ul class="open">
+  <li>About 230 controls in the grid area. Density is the biggest UX risk.</li>
+  <li>Level and Decay may not be the right pair of per-row controls. Test with 3 to 5 people doing a live take.</li>
+  <li>Fixing a take only by re-recording could frustrate beginners on long takes.</li>
+  <li>Timing accuracy and audio unlock on iPad, how sessions are saved, and iPad portrait are left to the architecture step.</li>
+</ul>
+
+<h2>Who forged it</h2>
+<div class="cast">
+  <div class="p"><b>🚢 Dana · The Pragmatist</b><span>Called the arranger "a second app" and backed cutting duplicate knobs.</span></div>
+  <div class="p"><b>🎧 Ines · Berlin club DJ (generated)</b><span>"Tracks were made by performing." This is where the Record button came from.</span></div>
+  <div class="p"><b>🎨 Sally · UX Designer</b><span>Showed that Swing, Tempo and Accent already act as the style control.</span></div>
+  <div class="p"><b>🪵 Splinter · Consensus Challenger</b><span>Argued it's a sound problem, not a groove problem, and pushed for no duplicate controls.</span></div>
+  <div class="p"><b>🏗️ Winston · System Architect</b><span>Counted the 270 controls and raised the problem of fitting them on each device.</span></div>
+  <div class="p"><b>👶 Theo · The beginner (generated)</b><span>"Click the Kick, see the Kick's knobs."</span></div>
+  <div class="p"><b>🖥️ UI/UX expert (independent agent)</b><span>Separated focus from mode and proposed layout B+.</span></div>
+  <div class="p"><b>🎛️ Marco · Tablet producer (generated)</b><span>"A toy you play, not a tool you sit down to use." Pushed for iPad support.</span></div>
+  <div class="p"><b>🛑 Killjoy · Loop Stopper</b><span>Handed the build questions over to architecture.</span></div>
+</div>
+
+<footer>Source: .memlog.md · Hand-off: forged-idea.md → /bmad-spec</footer>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+[workflow]
+persistent_facts = ["file:docs/ui-design-stitch.md"]

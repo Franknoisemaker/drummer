@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=820, initial-scale=1.0">
+  <title>DRUMMER — Turn iPad Sideways</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#121214',
+        'on-surface': '#EDEDED',
+        'surface-panel': '#1B1B1F',
+        'surface-well': '#16161A',
+        'surface-elevated': '#232329',
+        'on-surface-variant': '#8A8A93',
+        'outline': '#2A2A30',
+        'outline-strong': '#3A3A44',
+        'primary': '#EDEDED',
+        'on-primary': '#121214',
+        'record': '#FF3B30',
+        'on-record': '#121214',
+        'accent': '#FFFFFF',
+        'kick': '#E8553D',
+        'snare': '#F2A33A',
+        'clap': '#E9D04A',
+        'rimshot': '#9BD35A',
+        'closed-hat': '#4FC59A',
+        'open-hat': '#3FB8C9',
+        'low-tom': '#4C8EE6',
+        'mid-tom': '#6E72E8',
+        'high-tom': '#9A66E0',
+        'crash': '#D063C8',
+        'ride': '#E26A97',
+        'cowbell': '#C9A27A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '20px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'pad-queue-blink': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pad-queue-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pad-queue-blink': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-[1024px] flex items-center justify-center p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="w-full max-w-[440px] bg-surface-panel border border-outline rounded-md px-gutter-lg py-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+    <span data-design-text-token="label-sm" class="font-display text-label-sm uppercase text-on-surface-variant tracking-widest">DRUMMER</span>
+    <span class="material-symbols-outlined text-on-surface" aria-hidden="true" style="font-size: 48px;">screen_rotation</span>
+    <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">TURN YOUR IPAD SIDEWAYS</h1>
+  </main>
+
+
+
+</body></html>

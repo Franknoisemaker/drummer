@@ -1,0 +1,1060 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1180, initial-scale=1.0">
+  <title>DRUMMER — iPad Landscape</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#121214',
+        'on-surface': '#EDEDED',
+        'surface-panel': '#1B1B1F',
+        'surface-well': '#16161A',
+        'surface-elevated': '#232329',
+        'on-surface-variant': '#8A8A93',
+        'outline': '#2A2A30',
+        'outline-strong': '#3A3A44',
+        'primary': '#EDEDED',
+        'on-primary': '#121214',
+        'record': '#FF3B30',
+        'on-record': '#121214',
+        'accent': '#FFFFFF',
+        'kick': '#E8553D',
+        'snare': '#F2A33A',
+        'clap': '#E9D04A',
+        'rimshot': '#9BD35A',
+        'closed-hat': '#4FC59A',
+        'open-hat': '#3FB8C9',
+        'low-tom': '#4C8EE6',
+        'mid-tom': '#6E72E8',
+        'high-tom': '#9A66E0',
+        'crash': '#D063C8',
+        'ride': '#E26A97',
+        'cowbell': '#C9A27A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '20px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '14px', letterSpacing: '0.7px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'pad-queue-blink': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pad-queue-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pad-queue-blink': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes queueBlink {
+      0%, 100% { border-color: #EDEDED; }
+      50% { border-color: #2A2A30; }
+    }
+    .pad-queued {
+      animation: queueBlink 600ms ease-in-out infinite;
+    }
+    .knob-control, .fader-control {
+      touch-action: none;
+      user-select: none;
+      cursor: ns-resize;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] w-full max-w-[1180px] mx-auto p-gutter-sm flex flex-col gap-gutter-xs" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP BAR -->
+    <header class="bg-surface-panel border border-outline rounded-md px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm shrink-0">
+
+      <!-- Left: Brand + Transport -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-design-text-token="label-lg" class="font-display text-label-lg uppercase text-on-surface tracking-widest pr-gutter-sm border-r border-outline">DRUMMER</span>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="play-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-9 px-gutter-md py-gutter-xs rounded bg-primary text-on-primary inline-flex items-center gap-gutter-xs font-label text-label-lg uppercase transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span id="play-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          <span id="play-label" data-design-text-token="label-lg">PLAY</span>
+        </button>
+
+        <!-- COMPONENT: button-icon (larger touch target for iPad) -->
+        <button id="record-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Record" aria-pressed="false" class="w-10 h-10 rounded-full border-2 border-record flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-record shrink-0">
+          <span id="record-dot" class="w-3.5 h-3.5 rounded-full border border-record bg-transparent transition-colors duration-state-change"></span>
+        </button>
+
+        <!-- PLAY TAKE button (disabled when no take) -->
+        <button id="play-take-btn" data-component-id="button-disabled" data-component-type="button" data-component-variant="disabled" type="button" disabled class="min-h-9 px-gutter-xs py-gutter-xs rounded bg-surface-well border border-outline text-on-surface-variant cursor-not-allowed inline-flex items-center gap-gutter-2xs font-label text-label-md uppercase shrink-0">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          <span data-design-text-token="label-md">PLAY TAKE</span>
+        </button>
+
+        <span id="bar-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant uppercase shrink-0">BAR 000/256</span>
+
+        <button id="export-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" data-export-state="rendering" type="button" class="relative overflow-hidden min-h-9 px-gutter-xs py-gutter-xs rounded bg-surface-elevated border border-outline-strong text-on-surface inline-flex items-center gap-gutter-2xs font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:border-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span id="export-icon" class="hidden material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+          <span id="export-label" data-design-text-token="label-md">RENDERING 42%</span>
+          <span id="export-progress" class="absolute left-0 bottom-0 h-0.5 bg-primary" style="width: 42%;"></span>
+        </button>
+      </div>
+
+      <!-- Center: Global Knobs (larger touch areas) + Length Stepper -->
+      <div class="flex items-center gap-gutter-xs">
+
+        <!-- TEMPO KNOB (48x48 touch area) -->
+        <div class="flex items-center gap-gutter-2xs">
+          <div class="knob-control w-12 h-12 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="tempo" data-min="60" data-max="200" data-value="128" data-color="#EDEDED">
+            <svg width="42" height="42" viewBox="0 0 42 42" aria-label="Tempo">
+              <circle cx="21" cy="21" r="16" fill="#16161A" stroke="#2A2A30" stroke-width="2.5"></circle>
+              <path class="knob-arc" fill="none" stroke="#EDEDED" stroke-width="2.5" stroke-linecap="round"></path>
+              <line class="knob-pointer" x1="21" y1="21" x2="21" y2="9" stroke="#EDEDED" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-gutter-2xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">TEMPO</span>
+              <span id="tempo-readout" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">128</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">BPM</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">slow … fast</span>
+          </div>
+        </div>
+
+        <!-- SWING KNOB (48x48 touch area) -->
+        <div class="flex items-center gap-gutter-2xs">
+          <div class="knob-control w-12 h-12 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="swing" data-min="50" data-max="75" data-value="55" data-color="#EDEDED">
+            <svg width="42" height="42" viewBox="0 0 42 42" aria-label="Swing">
+              <circle cx="21" cy="21" r="16" fill="#16161A" stroke="#2A2A30" stroke-width="2.5"></circle>
+              <path class="knob-arc" fill="none" stroke="#EDEDED" stroke-width="2.5" stroke-linecap="round"></path>
+              <line class="knob-pointer" x1="21" y1="21" x2="21" y2="9" stroke="#EDEDED" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">SWING</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">straight … shuffle</span>
+          </div>
+        </div>
+
+        <!-- ACCENT KNOB (48x48 touch area) -->
+        <div class="flex items-center gap-gutter-2xs">
+          <div class="knob-control w-12 h-12 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="accent" data-min="0" data-max="100" data-value="65" data-color="#FFFFFF">
+            <svg width="42" height="42" viewBox="0 0 42 42" aria-label="Accent">
+              <circle cx="21" cy="21" r="16" fill="#16161A" stroke="#2A2A30" stroke-width="2.5"></circle>
+              <path class="knob-arc" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+              <line class="knob-pointer" x1="21" y1="21" x2="21" y2="9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">ACCENT</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">subtle … hard</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: stepper-standard -->
+        <div role="group" aria-labelledby="stp-length-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs pl-gutter-sm border-l border-outline">
+          <span id="stp-length-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LENGTH</span>
+          <div class="inline-flex items-center rounded border border-outline bg-surface-well">
+            <button id="len-dec" type="button" aria-label="Decrease length" class="w-8 h-9 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+            </button>
+            <input id="len-val" type="number" inputmode="numeric" min="1" max="16" step="1" value="16" aria-label="Length" class="w-8 h-9 bg-transparent border-0 p-0 text-center font-mono text-mono-md tabular-nums text-on-surface focus:ring-0">
+            <button id="len-inc" type="button" aria-label="Increase length" disabled class="w-8 h-9 flex items-center justify-center text-on-surface-variant opacity-40 cursor-not-allowed">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Utility Buttons -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <!-- COMPONENT: button-secondary -->
+        <button id="empty-grid-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-9 px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-strong text-on-surface font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:border-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span data-design-text-token="label-md">EMPTY GRID</span>
+        </button>
+
+        <button id="grooves-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-9 px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-strong text-on-surface font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:border-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+          <span data-design-text-token="label-md">GROOVES</span>
+        </button>
+      </div>
+
+    </header>
+
+    <!-- MAIN BODY: LEFT PATTERN PADS + RIGHT (STEP GRID + SOUND PANEL) -->
+    <main class="grid grid-cols-[204px_1fr] gap-gutter-xs flex-1 min-h-0">
+
+      <!-- 2. PATTERN PADS (Left Column) -->
+      <aside class="bg-surface-panel border border-outline rounded-md p-gutter-sm flex flex-col justify-between">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-outline">
+            <h2 data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-on-surface">PATTERNS</h2>
+            <span id="pattern-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">01 → 05</span>
+          </div>
+
+          <div id="pattern-grid" class="grid grid-cols-4 gap-gutter-2xs pt-gutter-2xs">
+            <!-- 16 pattern pads rendered by JS -->
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">PLAYING</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm border border-primary inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">QUEUED NEXT BAR</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant inline-block mx-0.5"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">HAS STEPS</span>
+            </div>
+          </div>
+
+          <!-- STATUS LINE (amber silent-switch warning on iPad) -->
+          <div class="pt-gutter-xs border-t border-outline flex flex-col gap-gutter-2xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">STATUS</span>
+            <span id="status-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-snare leading-tight">SILENT SWITCH ON — FLIP IT TO HEAR SOUND</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER + BOTTOM: STEP GRID + SOUND PANEL -->
+      <div class="flex flex-col gap-gutter-xs min-w-0">
+
+        <!-- 3. STEP GRID (Hero — ~32px steps + vertical mini-faders) -->
+        <section aria-label="Step Sequencer Grid" class="bg-surface-panel border border-outline rounded-md px-gutter-sm py-gutter-xs flex flex-col gap-gutter-2xs">
+
+          <!-- Step Numbers Header -->
+          <div id="step-header" class="grid grid-cols-[108px_1fr_108px] items-center gap-gutter-xs pb-gutter-2xs border-b border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">VOICE</span>
+            <div id="step-numbers" class="grid grid-cols-4 gap-gutter-xs">
+              <!-- 4 blocks of 4 step numbers rendered by JS -->
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-2xs text-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">M</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LVL</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">DCY</span>
+            </div>
+          </div>
+
+          <!-- 12 Sound Rows + 1 Accent Row -->
+          <div id="sequencer-rows" class="flex flex-col gap-gutter-2xs pt-gutter-2xs">
+            <!-- Rows rendered by JS -->
+          </div>
+
+        </section>
+
+        <!-- 4. SOUND PANEL (Below the grid) -->
+        <section aria-label="Focused Sound Controls" class="bg-surface-panel border border-outline rounded-md px-gutter-md py-gutter-sm flex items-center justify-start gap-gutter-lg flex-1">
+
+          <!-- Left: Large Sound Title + Color Bar -->
+          <div class="flex items-center gap-gutter-sm min-w-[220px] shrink-0">
+            <div id="sound-color-bar" class="w-2 h-14 rounded-full" style="background-color: #E8553D;"></div>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SELECTED SOUND</span>
+              <h1 id="sound-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase" style="color: #E8553D;">KICK</h1>
+            </div>
+          </div>
+
+          <!-- Right: Dynamic 1–3 Big Knobs -->
+          <div id="sound-knobs-row" class="flex items-center gap-gutter-lg">
+
+            <!-- KNOB 1: TUNE -->
+            <div class="sound-knob-slot flex items-center gap-gutter-xs">
+              <div class="knob-control w-16 h-16 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="tune" data-min="0" data-max="100" data-value="42" data-color="#E8553D">
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-label="Tune">
+                  <circle cx="32" cy="32" r="24" fill="#16161A" stroke="#2A2A30" stroke-width="3.5"></circle>
+                  <path class="knob-arc" fill="none" stroke="#E8553D" stroke-width="3.5" stroke-linecap="round"></path>
+                  <line class="knob-pointer" x1="32" y1="32" x2="32" y2="12" stroke="#EDEDED" stroke-width="2.5" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-2xs">
+                <span id="sound-knob-1-label" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">TUNE</span>
+                <span id="sound-knob-1-range" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">low … high</span>
+              </div>
+            </div>
+
+            <!-- KNOB 2: ATTACK -->
+            <div class="sound-knob-slot flex items-center gap-gutter-xs">
+              <div class="knob-control w-16 h-16 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="attack" data-min="0" data-max="100" data-value="55" data-color="#E8553D">
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-label="Attack">
+                  <circle cx="32" cy="32" r="24" fill="#16161A" stroke="#2A2A30" stroke-width="3.5"></circle>
+                  <path class="knob-arc" fill="none" stroke="#E8553D" stroke-width="3.5" stroke-linecap="round"></path>
+                  <line class="knob-pointer" x1="32" y1="32" x2="32" y2="12" stroke="#EDEDED" stroke-width="2.5" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-2xs">
+                <span id="sound-knob-2-label" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">ATTACK</span>
+                <span id="sound-knob-2-range" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">soft … click</span>
+              </div>
+            </div>
+
+            <!-- KNOB 3: DRIVE -->
+            <div class="sound-knob-slot flex items-center gap-gutter-xs">
+              <div class="knob-control w-16 h-16 rounded-md flex items-center justify-center hover:bg-surface-elevated transition-colors duration-state-change" data-knob="drive" data-min="0" data-max="100" data-value="28" data-color="#E8553D">
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-label="Drive">
+                  <circle cx="32" cy="32" r="24" fill="#16161A" stroke="#2A2A30" stroke-width="3.5"></circle>
+                  <path class="knob-arc" fill="none" stroke="#E8553D" stroke-width="3.5" stroke-linecap="round"></path>
+                  <line class="knob-pointer" x1="32" y1="32" x2="32" y2="12" stroke="#EDEDED" stroke-width="2.5" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-2xs">
+                <span id="sound-knob-3-label" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">DRIVE</span>
+                <span id="sound-knob-3-range" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">clean … distorted</span>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- GROOVES PICKER MODAL (opens on GROOVES tap) -->
+  <div id="grooves-modal" role="dialog" aria-modal="true" aria-labelledby="grooves-modal-title" class="hidden fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-[1000px] bg-surface-panel border border-outline-strong rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between pb-gutter-xs border-b border-outline">
+        <div class="flex items-baseline gap-gutter-md">
+          <h2 id="grooves-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">GROOVES</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Preview a pattern or tap LOAD — loads into the playing pad.</span>
+        </div>
+        <button id="grooves-close-btn" type="button" class="min-h-9 px-gutter-sm py-gutter-xs rounded bg-surface-elevated border border-outline-strong text-on-surface inline-flex items-center gap-gutter-xs font-label text-label-md uppercase shrink-0">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          <span data-design-text-token="label-md">CLOSE</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between pb-gutter-2xs border-b border-outline">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-on-surface">DETROIT</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">6 PATTERNS</span>
+          </div>
+          <div id="grooves-detroit" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between pb-gutter-2xs border-b border-outline">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg uppercase text-on-surface">BERLIN</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">6 PATTERNS</span>
+          </div>
+          <div id="grooves-berlin" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const VOICES = [
+        { id: 'kick',       name: 'KICK',       color: '#E8553D', textColor: '#F26B55', level: 85, decay: 60, tune: 42, attack: 55, drive: 28, steps: [1,5,9,13], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }, { key: 'attack', label: 'ATTACK', range: 'soft … click' }, { key: 'drive', label: 'DRIVE', range: 'clean … distorted' }] },
+        { id: 'snare',      name: 'SNARE',      color: '#F2A33A', level: 75, decay: 45, tune: 50, snappy: 58, tone: 60, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }, { key: 'snappy', label: 'SNAPPY', range: 'body … noise' }, { key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'clap',       name: 'CLAP',       color: '#E9D04A', level: 78, decay: 52, spread: 48, tone: 65, steps: [5,13], knobs: [{ key: 'spread', label: 'SPREAD', range: 'tight … loose' }, { key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'rimshot',    name: 'RIMSHOT',    color: '#9BD35A', level: 65, decay: 30, tune: 58, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }] },
+        { id: 'closed-hat', name: 'CLOSED HAT', color: '#4FC59A', level: 72, decay: 25, tone: 75, steps: [3,7,11,15], knobs: [{ key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'open-hat',   name: 'OPEN HAT',   color: '#3FB8C9', level: 68, decay: 68, tone: 72, steps: [11], knobs: [{ key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'low-tom',    name: 'LOW TOM',    color: '#4C8EE6', level: 70, decay: 55, tune: 38, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }] },
+        { id: 'mid-tom',    name: 'MID TOM',    color: '#6E72E8', textColor: '#8588ED', level: 70, decay: 50, tune: 50, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }] },
+        { id: 'high-tom',   name: 'HIGH TOM',   color: '#9A66E0', textColor: '#A879E6', level: 70, decay: 45, tune: 65, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }] },
+        { id: 'crash',      name: 'CRASH',      color: '#D063C8', level: 60, decay: 85, tone: 80, steps: [], knobs: [{ key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'ride',       name: 'RIDE',       color: '#E26A97', level: 64, decay: 62, tone: 74, steps: [1,3,5,7,9,11,13,15], knobs: [{ key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+        { id: 'cowbell',    name: 'COWBELL',    color: '#C9A27A', level: 60, decay: 40, tune: 50, tone: 62, steps: [], knobs: [{ key: 'tune', label: 'TUNE', range: 'low … high' }, { key: 'tone', label: 'TONE', range: 'dark … bright' }] },
+      ];
+
+      const GROOVE_LIBRARY = {
+        detroit: [
+          { id: 'det-1', name: 'FOUR ON THE FLOOR', bpm: 124, steps: { kick: [1,5,9,13], clap: [5,13], 'closed-hat': [3,7,11,15], 'open-hat': [11], accent: [1,9] } },
+          { id: 'det-2', name: 'SHUFFLE HATS', bpm: 126, steps: { kick: [1,5,9,13,16], snare: [5,13], 'closed-hat': [2,3,6,7,10,11,14,15], 'open-hat': [15], accent: [1,9] } },
+          { id: 'det-3', name: 'ELECTRO COWBELL', bpm: 128, steps: { kick: [1,4,7,11,13], snare: [5,13], 'closed-hat': [3,5,9,11,15], cowbell: [1,4,7,10,13], accent: [1,7] } },
+          { id: 'det-4', name: 'TRIBAL TOMS', bpm: 125, steps: { kick: [1,5,9,13], 'closed-hat': [3,7,11,15], 'low-tom': [3,10], 'mid-tom': [6,14], 'high-tom': [8,16], accent: [1,9] } },
+          { id: 'det-5', name: 'DEEP RIDE', bpm: 122, steps: { kick: [1,5,9,13], rimshot: [5,13], 'closed-hat': [3,7,11,15], ride: [1,3,5,7,9,11,13,15], accent: [1,9] } },
+          { id: 'det-6', name: 'FAST CLAPS', bpm: 132, steps: { kick: [1,5,9,13], clap: [5,8,13,15], 'closed-hat': [1,3,5,7,9,11,13,15], 'open-hat': [7,15], accent: [1,5,9,13] } }
+        ],
+        berlin: [
+          { id: 'ber-1', name: 'STRAIGHT DRIVE', bpm: 134, steps: { kick: [1,5,9,13], snare: [5,13], 'closed-hat': [3,7,11,15], ride: [1,5,9,13], accent: [1,9] } },
+          { id: 'ber-2', name: 'RUMBLE', bpm: 136, steps: { kick: [1,5,9,13], 'closed-hat': [3,7,11,14,15], 'open-hat': [11], 'low-tom': [2,3,6,7,10,11,14,15], accent: [1,5,9,13] } },
+          { id: 'ber-3', name: 'HYPNOTIC LOOP', bpm: 138, steps: { kick: [1,5,9,13], rimshot: [4,10,14], 'closed-hat': [2,4,6,8,10,12,14,16], 'mid-tom': [7,15], accent: [1,9] } },
+          { id: 'ber-4', name: 'INDUSTRIAL STAB', bpm: 140, steps: { kick: [1,4,5,9,13], clap: [5,13], crash: [1], 'closed-hat': [3,7,11,15], accent: [1,5,9,13] } },
+          { id: 'ber-5', name: 'DUB SPACE', bpm: 130, steps: { kick: [1,5,9,13], rimshot: [7,15], 'closed-hat': [3,11], 'open-hat': [7,15], 'low-tom': [12], accent: [1,9] } },
+          { id: 'ber-6', name: 'HARD ROLL', bpm: 145, steps: { kick: [1,5,9,13,15,16], snare: [5,13], 'closed-hat': [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], accent: [1,5,9,13] } }
+        ]
+      };
+
+      let state = {
+        playing: false,
+        recording: false,
+        tempo: 128,
+        swing: 55,
+        accentAmount: 65,
+        length: 16,
+        playhead: 6,
+        focusedVoice: 'kick',
+        activePattern: 1,
+        queuedPattern: 5,
+        patternsWithSteps: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+        takePatterns: new Set([1, 3, 5]),
+        muted: new Set(),
+        grid: {}
+      };
+
+      VOICES.forEach(v => { state.grid[v.id] = new Set(v.steps); });
+      state.grid['accent'] = new Set([1, 9]);
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = (angleDeg - 90) * Math.PI / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function describeArc(cx, cy, r, startAngle, endAngle) {
+        if (Math.abs(endAngle - startAngle) < 0.5) return '';
+        const start = polarToCartesian(cx, cy, r, endAngle);
+        const end = polarToCartesian(cx, cy, r, startAngle);
+        const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+        return ['M', start.x, start.y, 'A', r, r, 0, largeArcFlag, 0, end.x, end.y].join(' ');
+      }
+
+      function renderKnob(el) {
+        const min = Number(el.dataset.min || 0);
+        const max = Number(el.dataset.max || 100);
+        const val = Number(el.dataset.value || 50);
+        const color = el.dataset.color || '#EDEDED';
+        const norm = Math.max(0, Math.min(1, (val - min) / (max - min)));
+        const startAngle = -135;
+        const endAngle = startAngle + norm * 270;
+
+        const svg = el.querySelector('svg');
+        const vb = svg.viewBox.baseVal;
+        const cx = vb.width / 2;
+        const cy = vb.height / 2;
+        const r = cx === 32 ? 24 : 16;
+
+        const arc = el.querySelector('.knob-arc');
+        const pointer = el.querySelector('.knob-pointer');
+        if (arc) {
+          arc.setAttribute('d', describeArc(cx, cy, r, startAngle, endAngle));
+          arc.setAttribute('stroke', color);
+        }
+        if (pointer) {
+          pointer.setAttribute('transform', `rotate(${endAngle} ${cx} ${cy})`);
+        }
+      }
+
+      function renderPatterns() {
+        const container = document.getElementById('pattern-grid');
+        container.innerHTML = '';
+        for (let i = 1; i <= 16; i++) {
+          const pad = document.createElement('button');
+          pad.type = 'button';
+          const numStr = String(i).padStart(2, '0');
+          const isPlaying = state.activePattern === i;
+          const isQueued = state.queuedPattern === i;
+          const hasSteps = state.patternsWithSteps.has(i);
+
+          let cls = 'relative h-10 rounded font-mono text-mono-md tabular-nums flex items-center justify-center transition-colors duration-state-change ';
+          if (isPlaying) cls += 'bg-primary text-on-primary border border-primary ';
+          else if (isQueued) cls += 'bg-surface-well text-on-surface border-2 border-primary pad-queued ';
+          else cls += 'bg-surface-well text-on-surface-variant border border-outline hover:border-outline-strong hover:text-on-surface ';
+
+          pad.className = cls;
+          pad.setAttribute('aria-label', `Pattern ${numStr}`);
+          pad.innerHTML = `<span data-design-text-token="mono-md">${numStr}</span>`;
+
+          if (state.takePatterns && state.takePatterns.has(i)) {
+            const badge = document.createElement('span');
+            badge.className = `absolute top-0.5 right-1 font-mono text-label-sm leading-none ${isPlaying ? 'text-on-primary' : 'text-on-surface'}`;
+            badge.textContent = 'T';
+            pad.appendChild(badge);
+          }
+
+          if (hasSteps && !isPlaying) {
+            const dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-on-surface-variant absolute bottom-1';
+            pad.appendChild(dot);
+          }
+
+          pad.addEventListener('click', () => {
+            if (state.playing) state.queuedPattern = i;
+            else { state.activePattern = i; state.queuedPattern = null; }
+            document.getElementById('pattern-status').textContent = state.queuedPattern
+              ? `${String(state.activePattern).padStart(2, '0')} → ${String(state.queuedPattern).padStart(2, '0')}`
+              : String(state.activePattern).padStart(2, '0');
+            renderPatterns();
+          });
+          container.appendChild(pad);
+        }
+      }
+
+      function renderStepNumbers() {
+        const container = document.getElementById('step-numbers');
+        container.innerHTML = '';
+        for (let b = 0; b < 4; b++) {
+          const block = document.createElement('div');
+          block.className = 'grid grid-cols-4 gap-gutter-2xs';
+          for (let s = 1; s <= 4; s++) {
+            const stepNum = b * 4 + s;
+            const span = document.createElement('span');
+            const isPlayhead = stepNum === state.playhead;
+            span.className = `text-center font-mono text-mono-sm tabular-nums ${isPlayhead ? 'text-primary' : 'text-on-surface-variant'}`;
+            span.setAttribute('data-design-text-token', 'mono-sm');
+            span.textContent = stepNum;
+            block.appendChild(span);
+          }
+          container.appendChild(block);
+        }
+      }
+
+      // Two thin vertical mini-faders side by side, sized for a finger
+      function createMiniFader(voiceId, param, value, color, label) {
+        const wrap = document.createElement('div');
+        wrap.className = 'fader-control w-8 h-8 flex items-center justify-center rounded-sm hover:bg-surface-elevated transition-colors duration-state-change';
+        wrap.dataset.fader = `${voiceId}:${param}`;
+        wrap.dataset.value = String(value);
+        wrap.setAttribute('role', 'slider');
+        wrap.setAttribute('aria-label', `${voiceId} ${label}`);
+        wrap.setAttribute('aria-valuemin', '0');
+        wrap.setAttribute('aria-valuemax', '100');
+        wrap.setAttribute('aria-valuenow', String(value));
+
+        const track = document.createElement('div');
+        track.className = 'relative w-2 h-7 rounded-full bg-surface-well border border-outline overflow-hidden flex items-end';
+
+        const fill = document.createElement('div');
+        fill.className = 'w-full rounded-full transition-none';
+        fill.style.height = `${value}%`;
+        fill.style.backgroundColor = color;
+
+        const cap = document.createElement('div');
+        cap.className = 'absolute left-0 right-0 h-0.5 bg-on-surface pointer-events-none';
+        cap.style.bottom = `calc(${value}% - 1px)`;
+
+        track.appendChild(fill);
+        track.appendChild(cap);
+        wrap.appendChild(track);
+
+        wrap.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const startY = e.clientY;
+          const startVal = Number(wrap.dataset.value);
+          wrap.setPointerCapture(e.pointerId);
+
+          function onMove(ev) {
+            const dy = startY - ev.clientY;
+            const next = Math.round(Math.max(0, Math.min(100, startVal + (dy / 64) * 100)));
+            wrap.dataset.value = String(next);
+            wrap.setAttribute('aria-valuenow', String(next));
+            fill.style.height = `${next}%`;
+            cap.style.bottom = `calc(${next}% - 1px)`;
+            const voice = VOICES.find(v => v.id === voiceId);
+            if (voice) voice[param] = next;
+          }
+          function onUp() {
+            wrap.removeEventListener('pointermove', onMove);
+            wrap.removeEventListener('pointerup', onUp);
+          }
+          wrap.addEventListener('pointermove', onMove);
+          wrap.addEventListener('pointerup', onUp);
+        });
+
+        return wrap;
+      }
+
+      function renderRows() {
+        const container = document.getElementById('sequencer-rows');
+        container.innerHTML = '';
+
+        const allRows = [
+          ...VOICES,
+          { id: 'accent', name: 'ACCENT', color: '#FFFFFF', isAccent: true }
+        ];
+
+        allRows.forEach(row => {
+          const isFocused = state.focusedVoice === row.id;
+          const isMuted = state.muted.has(row.id);
+
+          const rowEl = document.createElement('div');
+          rowEl.className = `grid grid-cols-[108px_1fr_108px] items-center gap-gutter-xs px-gutter-2xs py-0.5 rounded transition-colors duration-state-change ${row.isAccent ? 'mt-gutter-2xs pt-gutter-2xs border-t border-outline' : ''}`;
+          if (isFocused) rowEl.style.backgroundColor = `${row.color}18`;
+
+          const labelBtn = document.createElement('button');
+          labelBtn.type = 'button';
+          labelBtn.className = 'relative min-h-8 text-left px-gutter-2xs rounded font-label text-label-md uppercase truncate transition-opacity duration-state-change hover:opacity-80 flex items-center gap-gutter-2xs';
+          labelBtn.style.color = isMuted ? '#8A8A93' : (row.textColor || row.color);
+          let bracketHtml = '';
+          if (row.id === 'closed-hat') {
+            bracketHtml = `<span aria-hidden="true" style="position:absolute;left:-2px;top:50%;bottom:-5px;width:5px;border-left:1.5px solid #8A8A93;border-top:1.5px solid #8A8A93;border-top-left-radius:2px;"></span>`;
+          } else if (row.id === 'open-hat') {
+            bracketHtml = `<span aria-hidden="true" style="position:absolute;left:-2px;top:-5px;bottom:50%;width:5px;border-left:1.5px solid #8A8A93;border-bottom:1.5px solid #8A8A93;border-bottom-left-radius:2px;"></span>`;
+          }
+          labelBtn.innerHTML = `${bracketHtml}<span class="w-1.5 h-3 rounded-sm shrink-0" style="background-color: ${row.color}; opacity: ${isMuted ? 0.35 : 1};"></span><span data-design-text-token="label-md">${row.name}</span>`;
+          if (!row.isAccent) {
+            labelBtn.addEventListener('click', () => {
+              state.focusedVoice = row.id;
+              renderRows();
+              renderSoundPanel();
+              triggerVoice(row.id, false);
+            });
+          }
+          rowEl.appendChild(labelBtn);
+
+          const stepsWrap = document.createElement('div');
+          stepsWrap.className = 'grid grid-cols-4 gap-gutter-xs';
+          for (let b = 0; b < 4; b++) {
+            const block = document.createElement('div');
+            block.className = 'grid grid-cols-4 gap-gutter-2xs';
+            for (let s = 1; s <= 4; s++) {
+              const stepNum = b * 4 + s;
+              const isActive = state.grid[row.id].has(stepNum);
+              const isPlayhead = stepNum === state.playhead;
+              const isBeyondLength = stepNum > state.length;
+
+              const stepBtn = document.createElement('button');
+              stepBtn.type = 'button';
+              stepBtn.setAttribute('aria-label', `${row.name} step ${stepNum}`);
+              stepBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+              stepBtn.className = 'h-8 w-full rounded-sm border transition-colors duration-state-change';
+
+              if (isBeyondLength) stepBtn.style.opacity = '0.25';
+              if (isActive) {
+                stepBtn.style.backgroundColor = row.color;
+                stepBtn.style.borderColor = isPlayhead ? '#EDEDED' : row.color;
+                if (isMuted) stepBtn.style.opacity = '0.35';
+              } else {
+                stepBtn.style.backgroundColor = isPlayhead ? '#232329' : '#16161A';
+                stepBtn.style.borderColor = isPlayhead ? '#8A8A93' : '#2A2A30';
+              }
+
+              stepBtn.addEventListener('click', () => {
+                if (state.grid[row.id].has(stepNum)) state.grid[row.id].delete(stepNum);
+                else {
+                  state.grid[row.id].add(stepNum);
+                  if (!row.isAccent) triggerVoice(row.id, state.grid['accent'].has(stepNum));
+                }
+                renderRows();
+              });
+              block.appendChild(stepBtn);
+            }
+            stepsWrap.appendChild(block);
+          }
+          rowEl.appendChild(stepsWrap);
+
+          const endWrap = document.createElement('div');
+          endWrap.className = 'grid grid-cols-3 gap-gutter-2xs items-center justify-items-center';
+          if (!row.isAccent) {
+            const muteBtn = document.createElement('button');
+            muteBtn.type = 'button';
+            muteBtn.setAttribute('role', 'switch');
+            muteBtn.setAttribute('aria-checked', isMuted ? 'true' : 'false');
+            muteBtn.setAttribute('aria-label', `Mute ${row.name}`);
+            muteBtn.className = `w-8 h-8 rounded-sm border font-label text-label-md uppercase flex items-center justify-center transition-colors duration-state-change ${
+              isMuted
+                ? 'border-on-surface-variant bg-surface-elevated text-on-surface'
+                : 'border-outline bg-surface-well text-on-surface-variant hover:border-outline-strong hover:text-on-surface'
+            }`;
+            muteBtn.innerHTML = `<span data-design-text-token="label-md">M</span>`;
+            muteBtn.addEventListener('click', () => {
+              if (state.muted.has(row.id)) state.muted.delete(row.id);
+              else state.muted.add(row.id);
+              renderRows();
+            });
+            endWrap.appendChild(muteBtn);
+            endWrap.appendChild(createMiniFader(row.id, 'level', row.level, row.color, 'Level'));
+            endWrap.appendChild(createMiniFader(row.id, 'decay', row.decay, row.color, 'Decay'));
+          }
+          rowEl.appendChild(endWrap);
+          container.appendChild(rowEl);
+        });
+      }
+
+      function renderSoundPanel() {
+        const voice = VOICES.find(v => v.id === state.focusedVoice) || VOICES[0];
+        document.getElementById('sound-color-bar').style.backgroundColor = voice.color;
+        const titleEl = document.getElementById('sound-title');
+        titleEl.textContent = voice.name;
+        titleEl.style.color = voice.color;
+
+        const slots = document.querySelectorAll('#sound-knobs-row .sound-knob-slot');
+        const knobs = voice.knobs || [];
+        slots.forEach((slot, idx) => {
+          const cfg = knobs[idx];
+          if (!cfg) {
+            slot.classList.add('hidden');
+            return;
+          }
+          slot.classList.remove('hidden');
+          const labelEl = document.getElementById(`sound-knob-${idx + 1}-label`);
+          const rangeEl = document.getElementById(`sound-knob-${idx + 1}-range`);
+          if (labelEl) labelEl.textContent = cfg.label;
+          if (rangeEl) rangeEl.textContent = cfg.range;
+          const el = slot.querySelector('.knob-control');
+          if (el) {
+            el.dataset.knob = cfg.key;
+            el.dataset.value = String(voice[cfg.key] ?? 50);
+            el.dataset.color = voice.color;
+            renderKnob(el);
+          }
+        });
+      }
+
+      function attachKnobDrag(el) {
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const startY = e.clientY;
+          const startVal = Number(el.dataset.value);
+          const min = Number(el.dataset.min || 0);
+          const max = Number(el.dataset.max || 100);
+          el.setPointerCapture(e.pointerId);
+
+          function onMove(ev) {
+            const dy = startY - ev.clientY;
+            const range = max - min;
+            const next = Math.round(Math.max(min, Math.min(max, startVal + (dy / 120) * range)));
+            el.dataset.value = String(next);
+            renderKnob(el);
+            if (el.dataset.knob === 'tempo') {
+              state.tempo = next;
+              document.getElementById('tempo-readout').textContent = String(next);
+            } else if (el.dataset.knob === 'swing') {
+              state.swing = next;
+            } else if (el.dataset.knob === 'accent') {
+              state.accentAmount = next;
+            } else {
+              const voice = VOICES.find(v => v.id === state.focusedVoice);
+              if (voice) voice[el.dataset.knob] = next;
+            }
+          }
+          function onUp() {
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+          }
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+      }
+
+      let audioCtx = null;
+      function getAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function triggerVoice(voiceId, isAccented) {
+        if (state.muted.has(voiceId)) return;
+        const ctx = getAudio();
+        if (!ctx) return;
+        const voice = VOICES.find(v => v.id === voiceId);
+        if (!voice) return;
+
+        const now = ctx.currentTime;
+        const level = (voice.level / 100) * (isAccented ? 1 + (state.accentAmount / 100) * 0.45 : 1);
+        const decaySec = 0.05 + (voice.decay / 100) * 0.65;
+        const tuneFactor = 0.6 + (voice.tune / 100) * 0.9;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(Math.min(1, level * 0.7), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + decaySec);
+        gain.connect(ctx.destination);
+
+        if (voiceId === 'kick' || voiceId.includes('tom')) {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          const baseFreq = voiceId === 'kick' ? 52 * tuneFactor : voiceId === 'low-tom' ? 85 * tuneFactor : voiceId === 'mid-tom' ? 120 * tuneFactor : 165 * tuneFactor;
+          osc.frequency.setValueAtTime(baseFreq * 2.6, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.045);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + decaySec + 0.02);
+        } else {
+          const bufferSize = ctx.sampleRate * decaySec;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = voiceId === 'snare' || voiceId === 'clap' ? 'bandpass' : 'highpass';
+          filter.frequency.setValueAtTime((voiceId.includes('hat') || voiceId === 'ride' || voiceId === 'crash' ? 5500 : 1400) * tuneFactor, now);
+          noise.connect(filter);
+          filter.connect(gain);
+          noise.start(now);
+        }
+      }
+
+      let timerId = null;
+      function stepIntervalMs() { return (60 / state.tempo / 4) * 1000; }
+      function tick() {
+        if (!state.playing) return;
+        state.playhead = (state.playhead % state.length) + 1;
+        const isAccented = state.grid['accent'].has(state.playhead);
+        VOICES.forEach(v => { if (state.grid[v.id].has(state.playhead)) triggerVoice(v.id, isAccented); });
+        renderStepNumbers();
+        renderRows();
+        const isEven = state.playhead % 2 === 0;
+        const swingNorm = Math.max(0, (state.swing - 50) / 25);
+        const swingOffset = isEven ? swingNorm * stepIntervalMs() * 0.35 : -swingNorm * stepIntervalMs() * 0.15;
+        timerId = setTimeout(tick, Math.max(30, stepIntervalMs() + swingOffset));
+      }
+
+      document.getElementById('play-btn').addEventListener('click', () => {
+        state.playing = !state.playing;
+        const icon = document.getElementById('play-icon');
+        const label = document.getElementById('play-label');
+        if (state.playing) {
+          getAudio();
+          icon.textContent = 'stop';
+          label.textContent = 'STOP';
+          tick();
+        } else {
+          clearTimeout(timerId);
+          icon.textContent = 'play_arrow';
+          label.textContent = 'PLAY';
+        }
+      });
+
+      document.getElementById('record-btn').addEventListener('click', (e) => {
+        state.recording = !state.recording;
+        e.currentTarget.setAttribute('aria-pressed', state.recording ? 'true' : 'false');
+        const dot = document.getElementById('record-dot');
+        dot.className = state.recording
+          ? 'w-3.5 h-3.5 rounded-full bg-record transition-colors duration-state-change'
+          : 'w-3.5 h-3.5 rounded-full border border-record bg-transparent transition-colors duration-state-change';
+      });
+
+      const lenInput = document.getElementById('len-val');
+      const lenDec = document.getElementById('len-dec');
+      const lenInc = document.getElementById('len-inc');
+      function updateLength(val) {
+        state.length = Math.max(1, Math.min(16, val));
+        lenInput.value = String(state.length);
+        lenDec.disabled = state.length <= 1;
+        lenInc.disabled = state.length >= 16;
+        lenDec.classList.toggle('opacity-40', state.length <= 1);
+        lenDec.classList.toggle('cursor-not-allowed', state.length <= 1);
+        lenInc.classList.toggle('opacity-40', state.length >= 16);
+        lenInc.classList.toggle('cursor-not-allowed', state.length >= 16);
+        renderRows();
+      }
+      lenDec.addEventListener('click', () => updateLength(state.length - 1));
+      lenInc.addEventListener('click', () => updateLength(state.length + 1));
+
+      document.getElementById('empty-grid-btn').addEventListener('click', () => {
+        Object.keys(state.grid).forEach(k => state.grid[k].clear());
+        renderRows();
+      });
+
+      document.getElementById('export-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const icon = document.getElementById('export-icon');
+        const label = document.getElementById('export-label');
+        const prog = document.getElementById('export-progress');
+        const cur = btn.dataset.exportState || 'idle';
+        if (cur === 'idle') {
+          btn.dataset.exportState = 'rendering';
+          icon.classList.add('hidden');
+          label.textContent = 'RENDERING 42%';
+          prog.classList.remove('hidden');
+        } else if (cur === 'rendering') {
+          btn.dataset.exportState = 'save';
+          icon.classList.remove('hidden');
+          icon.textContent = 'ios_share';
+          label.textContent = 'SAVE WAV';
+          prog.classList.add('hidden');
+        } else {
+          btn.dataset.exportState = 'idle';
+          icon.classList.remove('hidden');
+          icon.textContent = 'download';
+          label.textContent = 'EXPORT';
+          prog.classList.add('hidden');
+        }
+      });
+
+      const groovesModal = document.getElementById('grooves-modal');
+      let previewTimer = null;
+      let previewingId = null;
+
+      function stopPreview() {
+        if (previewTimer) clearTimeout(previewTimer);
+        previewTimer = null;
+        previewingId = null;
+        renderGroovesModal();
+      }
+
+      function previewGroove(groove) {
+        if (previewingId === groove.id) { stopPreview(); return; }
+        stopPreview();
+        previewingId = groove.id;
+        renderGroovesModal();
+        getAudio();
+        let step = 1;
+        const ms = (60 / groove.bpm / 4) * 1000;
+        function nextPreviewStep() {
+          if (previewingId !== groove.id) return;
+          Object.entries(groove.steps).forEach(([vid, arr]) => {
+            if (vid !== 'accent' && arr.includes(step)) {
+              triggerVoice(vid, (groove.steps.accent || []).includes(step));
+            }
+          });
+          step++;
+          if (step <= 16) previewTimer = setTimeout(nextPreviewStep, ms);
+          else stopPreview();
+        }
+        nextPreviewStep();
+      }
+
+      function loadGroove(groove) {
+        stopPreview();
+        Object.keys(state.grid).forEach(k => state.grid[k].clear());
+        Object.entries(groove.steps).forEach(([vid, arr]) => {
+          if (state.grid[vid]) arr.forEach(s => state.grid[vid].add(s));
+        });
+        state.tempo = groove.bpm;
+        document.getElementById('tempo-readout').textContent = String(groove.bpm);
+        const tempoKnob = document.querySelector('[data-knob="tempo"]');
+        if (tempoKnob) { tempoKnob.dataset.value = String(groove.bpm); renderKnob(tempoKnob); }
+        renderRows();
+        groovesModal.classList.add('hidden');
+      }
+
+      function buildStripRow(activeSteps, colorClass) {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-16 gap-gutter-2xs';
+        row.style.gridTemplateColumns = 'repeat(16, minmax(0, 1fr))';
+        for (let s = 1; s <= 16; s++) {
+          const cell = document.createElement('span');
+          const active = activeSteps.includes(s);
+          cell.className = active ? `h-1.5 rounded-sm ${colorClass}` : 'h-1.5 rounded-sm bg-surface-well border border-outline';
+          row.appendChild(cell);
+        }
+        return row;
+      }
+
+      function renderGroovesColumn(containerId, list) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        list.forEach(groove => {
+          const isPreviewing = previewingId === groove.id;
+          const card = document.createElement('div');
+          card.className = 'bg-surface-well border border-outline rounded-md p-gutter-xs flex flex-col gap-gutter-2xs';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-gutter-sm';
+
+          const meta = document.createElement('div');
+          meta.className = 'flex items-baseline gap-gutter-sm min-w-0';
+          meta.innerHTML = `
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface truncate">${groove.name}</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant shrink-0">${groove.bpm} BPM</span>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-gutter-xs shrink-0';
+
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.setAttribute('aria-label', `Preview ${groove.name}`);
+          prevBtn.className = `w-8 h-8 rounded border flex items-center justify-center transition-colors duration-state-change ${
+            isPreviewing ? 'bg-primary text-on-primary border-primary' : 'bg-surface-elevated text-on-surface border-outline-strong hover:border-on-surface-variant'
+          }`;
+          prevBtn.innerHTML = `<span class="material-symbols-outlined text-label-lg" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">${isPreviewing ? 'stop' : 'play_arrow'}</span>`;
+          prevBtn.addEventListener('click', () => previewGroove(groove));
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.title = 'Loads into the playing pad';
+          loadBtn.setAttribute('aria-label', `Load ${groove.name} into the playing pad`);
+          loadBtn.className = 'min-h-8 px-gutter-sm rounded bg-primary text-on-primary font-label text-label-md uppercase transition-opacity duration-state-change hover:opacity-90';
+          loadBtn.innerHTML = `<span data-design-text-token="label-md">LOAD</span>`;
+          loadBtn.addEventListener('click', () => loadGroove(groove));
+
+          actions.appendChild(prevBtn);
+          actions.appendChild(loadBtn);
+          top.appendChild(meta);
+          top.appendChild(actions);
+
+          const strip = document.createElement('div');
+          strip.className = 'flex flex-col gap-gutter-2xs';
+          strip.appendChild(buildStripRow(groove.steps.kick || [], 'bg-kick'));
+          strip.appendChild(buildStripRow(groove.steps['closed-hat'] || [], 'bg-closed-hat'));
+
+          card.appendChild(top);
+          card.appendChild(strip);
+          container.appendChild(card);
+        });
+      }
+
+      function renderGroovesModal() {
+        renderGroovesColumn('grooves-detroit', GROOVE_LIBRARY.detroit);
+        renderGroovesColumn('grooves-berlin', GROOVE_LIBRARY.berlin);
+      }
+
+      document.getElementById('grooves-btn').addEventListener('click', () => groovesModal.classList.remove('hidden'));
+      document.getElementById('grooves-close-btn').addEventListener('click', () => { stopPreview(); groovesModal.classList.add('hidden'); });
+
+      document.querySelectorAll('.knob-control').forEach(el => {
+        renderKnob(el);
+        attachKnobDrag(el);
+      });
+
+      renderPatterns();
+      renderStepNumbers();
+      renderRows();
+      renderSoundPanel();
+      renderGroovesModal();
+    })();
+  </script>
+
+
+</body></html>
