@@ -200,6 +200,8 @@ So that I immediately understand what's there before I press anything.
 **Then** `types.ts` defines `Project` and `Pattern`, with per-sound data keyed by `SoundId` (AD-6, AD-8). `Take` is added in Story 3.2 and `SavedProject` in Story 2.6, when they're first needed.
 **And** `sounds.ts` lists the 12 sounds in row order, each with its color token, its deep knobs (key, label, end labels per `sounds.md`), normalized defaults for every knob including Level and Decay, and the closed-hat/open-hat choke relation
 **And** `grooves.ts` holds the 12 grooves from `grooves.md`, each as `{ pattern, tempo, swing }`, with tempos in the stated Detroit (120–135) and Berlin (130–150) ranges
+**And** the groove names, BPMs and kick/clap/hat/accent steps from the Stitch prototype (`GROOVE_LIBRARY` in `docs/ui-design/drummer_main_sequencer/code.html`) are the starting point. The developer writes the remaining sound rows, the swing and every sound's knob values to match each `grooves.md` description (e.g. RUMBLE: long, distorted kick decay with ghost kicks).
+**And** the owner approves each groove by listening once Story 1.4 plays all 12 sounds. Changes after that are data-only edits to `grooves.ts`.
 **And** `createFirstLaunchProject()` puts the grooves on pads 1–12 with pads 13–16 empty, takes Tempo and Swing from pad 1's groove, mutes nothing, sets Accent to its default and focuses Kick (FR1)
 **And** Vitest covers that function and the registry's integrity (12 unique ids, 1–3 deep knobs each)
 
@@ -350,7 +352,10 @@ So that I'm never left with silence and no idea why.
 **Given** the status line under the pads
 **When** nothing needs attention
 **Then** it shows a grey STATUS label and READY in mono (FR20, UX-DR13)
-**And** it shows one plain amber message when audio is blocked ("TAP PLAY TO START SOUND"), the silent switch is detected, or Bluetooth output is detected ("BLUETOOTH HEADPHONES ADD DELAY"), and never uses record red
+**And** it shows one plain amber message, never in record red, for:
+- audio blocked: "TAP PLAY TO START SOUND"
+- the silent-switch hint: "IF YOU HEAR NOTHING, FLIP THE SILENT SWITCH". This shows only on iPad when `navigator.audioSession` is unavailable, or when the context is running but no output follows the first unlock. The switch itself can't be detected.
+- the Bluetooth hint: "HEADPHONES ADD DELAY". This shows when `AudioContext.outputLatency` is above 0.1 s, an approximation because Bluetooth output can't be detected directly.
 
 **Given** an iPad in portrait
 **When** the app is visible
