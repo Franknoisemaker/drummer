@@ -32,6 +32,15 @@ const NO_SVELTE = {
   patterns: [{ group: ['svelte/*'], message: 'engine and domain must not import svelte (AD-2).' }],
 }
 
+const HEX = String.raw`/#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})(?![0-9a-z_-])/i`
+const HEX_SELECTORS = [
+  `Literal[value=${HEX}]`,
+  `TemplateElement[value.raw=${HEX}]`,
+  `SvelteLiteral[value=${HEX}]`,
+  `SvelteText[value=${HEX}]`,
+]
+const HEX_MESSAGE = 'Use a design token from src/ui/theme.css instead of a hex color (AD-15).'
+
 export default defineConfig(
   { ignores: ['dist/', 'dev-dist/', 'coverage/', 'node_modules/', '_bmad/', '_bmad-output/', 'docs/', '.claude/'] },
   js.configs.recommended,
@@ -88,6 +97,14 @@ export default defineConfig(
       ],
       // Every file under src/ must be in one of the five layers or be src/main.ts.
       'boundaries/no-unknown-files': 'error',
+    },
+  },
+  {
+    // Design tokens (AD-15, UX-DR1): colors come from src/ui/theme.css only. Hex color literals are
+    // rejected in app code: JS/TS strings and templates, and Svelte attribute values and text.
+    files: ['src/**/*.{ts,js,svelte}'],
+    rules: {
+      'no-restricted-syntax': ['error', ...HEX_SELECTORS.map((selector) => ({ selector, message: HEX_MESSAGE }))],
     },
   },
   {

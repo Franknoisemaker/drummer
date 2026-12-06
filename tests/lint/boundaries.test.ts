@@ -19,7 +19,7 @@ describe('layer boundaries (AD-2)', () => {
   beforeAll(() => eslint.lintText('', { filePath: `${root}src/domain/probe.ts` }), 60_000)
 
   it.each([
-    ['src/main.ts', './ui'],
+    ['src/main.ts', './ui/App.svelte'],
     ['src/main.ts', './store'],
     ['src/main.ts', './engine'],
     ['src/main.ts', './platform'],
@@ -36,16 +36,16 @@ describe('layer boundaries (AD-2)', () => {
 
   it.each([
     ['src/engine/probe.ts', '../store', 'boundaries/dependencies'],
-    ['src/engine/probe.ts', '../ui', 'boundaries/dependencies'],
+    ['src/engine/probe.ts', '../ui/App.svelte', 'boundaries/dependencies'],
     ['src/engine/probe.ts', '../platform', 'boundaries/dependencies'],
     ['src/engine/probe.ts', 'svelte', 'no-restricted-imports'],
     ['src/engine/probe.ts', 'svelte/store', 'no-restricted-imports'],
     ['src/domain/probe.ts', '../store', 'boundaries/dependencies'],
     ['src/domain/probe.ts', '../engine', 'boundaries/dependencies'],
     ['src/domain/probe.ts', '../platform', 'boundaries/dependencies'],
-    ['src/domain/probe.ts', '../ui', 'boundaries/dependencies'],
+    ['src/domain/probe.ts', '../ui/App.svelte', 'boundaries/dependencies'],
     ['src/domain/probe.ts', 'svelte', 'no-restricted-imports'],
-    ['src/store/probe.ts', '../ui', 'boundaries/dependencies'],
+    ['src/store/probe.ts', '../ui/App.svelte', 'boundaries/dependencies'],
     ['src/store/probe.ts', '../engine', 'boundaries/dependencies'],
     ['src/platform/probe.ts', '../domain', 'boundaries/dependencies'],
     ['src/ui/probe.ts', '../domain', 'boundaries/dependencies'],
@@ -53,12 +53,12 @@ describe('layer boundaries (AD-2)', () => {
     ['src/main.ts', './domain', 'boundaries/dependencies'],
     ['src/platform/probe.ts', '../store', 'boundaries/dependencies'],
     ['src/platform/probe.ts', '../engine', 'boundaries/dependencies'],
-    ['src/platform/probe.ts', '../ui', 'boundaries/dependencies'],
+    ['src/platform/probe.ts', '../ui/App.svelte', 'boundaries/dependencies'],
     ['src/store/probe.ts', '../main', 'boundaries/dependencies'],
     ['src/engine/probe.ts', '../main', 'boundaries/dependencies'],
     ['src/platform/probe.ts', '../main', 'boundaries/dependencies'],
     ['src/domain/probe.ts', '../main', 'boundaries/dependencies'],
-    ['src/foo/probe.ts', '../ui', 'boundaries/no-unknown-files'],
+    ['src/foo/probe.ts', '../ui/App.svelte', 'boundaries/no-unknown-files'],
   ])('rejects %s importing %s (%s)', async (file, spec, ruleId) => {
     const errors = await boundaryErrors(file, `import '${spec}'\n`)
     expect(errors.map((e) => e.ruleId)).toContain(ruleId)
@@ -67,5 +67,6 @@ describe('layer boundaries (AD-2)', () => {
   it('applies the layer rules inside .svelte components', async () => {
     const errors = await boundaryErrors('src/ui/App.svelte', `<script lang="ts">import '../domain'</script>\n`)
     expect(errors.map((e) => e.ruleId)).toContain('boundaries/dependencies')
-  })
+    // The first .svelte lint starts the type-aware Svelte parser, which can take longer than 5 s.
+  }, 60_000)
 })

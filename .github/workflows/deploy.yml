@@ -39,6 +39,15 @@ jobs:
           grep -qE '"start_url": ?"/drummer/"' dist/manifest.webmanifest
           test -f dist/sw.js
           grep -q 'href="/drummer/manifest.webmanifest"' dist/index.html
+          # The self-hosted fonts are precached so they render offline.
+          ls dist/assets/*.woff2
+          grep -q '\.woff2' dist/sw.js
+
+      - name: Install Chromium for the layout checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Layout checks in a real browser (1440×900, 1180×820)
+        run: npm run test:e2e
 
       - uses: actions/configure-pages@v6
 

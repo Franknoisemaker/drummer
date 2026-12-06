@@ -1,2 +1,11 @@
-// domain layer — placeholder until later stories add modules.
-export {}
+// Public surface of the domain layer.
+export type { Action, DeepKnobKey, Pattern, Project, SoundId, Track } from './types'
+export { ACCENT, LENGTH, PADS, STEPS, SWING, TEMPO } from './globals'
+export type { ControlSpec } from './globals'
+export { CHOKES, DECAY_KNOB, LEVEL_KNOB, SOUND_IDS, SOUNDS, soundById } from './sounds'
+export type { KnobSpec, SoundSpec } from './sounds'
+export { emptyPattern, emptySteps, hasSteps, stepsOn } from './pattern'
+export { GROOVES } from './grooves'
+export type { Groove } from './grooves'
+export { createFirstLaunchProject } from './first-launch'
+export * from './actions'

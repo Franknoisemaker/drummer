@@ -1,0 +1,127 @@
+/* Design tokens (AD-15, UX-DR1), taken from docs/ui-design/drummer_design_system.md.
+   This is the only file in src/ that may contain hex colors. Components use token classes
+   (bg-surface-panel, text-label-md, p-gutter-xs, rounded-sm …) or var(--color-<token>). */
+
+/* Self-hosted fonts (latin subset), bundled and precached so they render offline. */
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/instrument-sans/latin-400.css";
+@import "@fontsource/instrument-sans/latin-600.css";
+@import "@fontsource/space-mono/latin-700.css";
+
+@theme static {
+  /* Only the design-system palette exists; Tailwind's default colors are removed. */
+  --color-*: initial;
+  --color-surface: #121214;
+  --color-on-surface: #ededed;
+  --color-surface-panel: #1b1b1f;
+  --color-surface-well: #16161a;
+  --color-surface-elevated: #232329;
+  --color-on-surface-variant: #8a8a93;
+  --color-outline: #2a2a30;
+  --color-outline-strong: #3a3a44;
+  --color-primary: #ededed;
+  --color-on-primary: #121214;
+  /* Record red is used only for recording. */
+  --color-record: #ff3b30;
+  --color-on-record: #121214;
+  --color-accent: #ffffff;
+  /* Status warnings are amber (the snare color), never red. */
+  --color-warning: #f2a33a;
+
+  /* The 12 sound colors, named after the sound ids. */
+  --color-kick: #e8553d;
+  --color-snare: #f2a33a;
+  --color-clap: #e9d04a;
+  --color-rimshot: #9bd35a;
+  --color-closed-hat: #4fc59a;
+  --color-open-hat: #3fb8c9;
+  --color-low-tom: #4c8ee6;
+  --color-mid-tom: #6e72e8;
+  --color-high-tom: #9a66e0;
+  --color-crash: #d063c8;
+  --color-ride: #e26a97;
+  --color-cowbell: #c9a27a;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  /* Type styles: text-<name> sets size, line height, tracking and weight. */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 40px;
+  --text-display-lg--letter-spacing: 1.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 32px;
+  --text-display-lg-mobile--letter-spacing: 1px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 20px;
+  --text-headline-sm--letter-spacing: 1.2px;
+  --text-headline-sm--font-weight: 700;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 16px;
+  --text-label-lg--letter-spacing: 0.8px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 11px;
+  --text-label-md--line-height: 14px;
+  --text-label-md--letter-spacing: 0.7px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 10px;
+  --text-label-sm--line-height: 12px;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 500;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+  --text-mono-lg: 18px;
+  --text-mono-lg--line-height: 22px;
+  --text-mono-lg--letter-spacing: 0px;
+  --text-mono-lg--font-weight: 700;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 16px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 700;
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 14px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 700;
+
+  /* Spacing */
+  --spacing-gutter-2xs: 4px;
+  --spacing-gutter-xs: 8px;
+  --spacing-gutter-sm: 12px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-page-margin: 16px;
+  /* Minimum touch target (NFR11). */
+  --spacing-target: 32px;
+
+  /* Radii: steps and badges (sm), pads and transport buttons (default), zone panels (md), knobs (full). */
+  --radius-sm: 4px;
+  --radius-default: 6px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  /* Motion: 80 ms state change, 600 ms queued-pad blink. */
+  --default-transition-duration: 80ms;
+  --default-transition-timing-function: ease-out;
+  --ease-state-change: ease-out;
+  --ease-pad-queue-blink: ease-in-out;
+  --animate-pad-queue-blink: pad-queue-blink 600ms ease-in-out infinite;
+
+  @keyframes pad-queue-blink {
+    0%,
+    100% {
+      border-color: var(--color-primary);
+    }
+    50% {
+      border-color: var(--color-outline);
+    }
+  }
+}

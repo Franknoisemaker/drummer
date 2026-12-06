@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { svelteTesting } from '@testing-library/svelte/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -12,6 +13,8 @@ export default defineConfig({
   base: '/drummer/',
   plugins: [
     svelte(),
+    // Only active under Vitest: resolves Svelte's browser build and cleans up components after each test.
+    svelteTesting(),
     tailwindcss(),
     VitePWA({
       // A new version activates on the next launch: no prompt UI, no skipWaiting/clientsClaim (AD-16).
@@ -36,12 +39,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // woff2 so the self-hosted fonts render offline (the CSS lists woff2 first, so woff is never fetched).
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
       },
     }),
   ],
   test: {
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
+    // Component tests opt into jsdom with a `@vitest-environment jsdom` comment.
     environment: 'node',
   },
 })
