@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- DRUMMER app icon: 4x4 pad grid on the canvas color, pad 01 lit in the Kick row color. -->
+  <rect width="512" height="512" fill="#121214"/>
+  <rect x="116" y="116" width="58" height="58" rx="8" fill="#E8553D"/>
+  <rect x="190" y="116" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="264" y="116" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="338" y="116" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="116" y="190" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="190" y="190" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="264" y="190" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="338" y="190" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="116" y="264" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="190" y="264" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="264" y="264" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="338" y="264" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="116" y="338" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="190" y="338" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="264" y="338" width="58" height="58" rx="8" fill="#2A2A30"/>
+  <rect x="338" y="338" width="58" height="58" rx="8" fill="#2A2A30"/>
+</svg>
