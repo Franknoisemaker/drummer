@@ -1,0 +1,67 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-04-2026 22:26
+last_updated: 12-04-2026 22:26
+project: drummer
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: backlog
+  1-1-installable-app-skeleton-live-on-github-pages: backlog
+  1-2-see-the-drum-machine-with-the-classic-grooves-loaded: backlog
+  1-3-press-play-and-hear-a-steady-beat: backlog
+  1-4-hear-the-full-12-sound-kit: backlog
+  1-5-edit-steps-and-accents-while-it-plays: backlog
+  1-6-change-tempo-swing-and-accent: backlog
+  1-7-ready-for-the-ipad: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-mute-level-and-decay-on-every-row: backlog
+  2-2-click-a-sound-to-hear-and-shape-it: backlog
+  2-3-closed-hat-cuts-off-the-open-hat: backlog
+  2-4-pattern-length-per-pad: backlog
+  2-5-empty-grid-and-the-groove-picker: backlog
+  2-6-your-work-is-saved-automatically: backlog
+  2-7-safe-against-broken-or-newer-saves: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-switch-pads-live-on-the-next-bar: backlog
+  3-2-record-a-take: backlog
+  3-3-play-the-take-back: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-render-the-take-to-a-wav-file: backlog
+  4-2-save-or-share-the-wav: backlog
+  epic-4-retrospective: optional
