@@ -66,7 +66,7 @@ context:
 - [x] `public/` icons -- the pad-grid icon (SVG source, PNGs via `@vite-pwa/assets-generator` or a one-off script): `pwa-192x192.png`, `pwa-512x512.png`, `maskable-512x512.png`, `apple-touch-icon-180x180.png`, `favicon.svg`; link the apple-touch-icon and `theme-color` in `index.html`.
 - [x] `.nvmrc`, `.gitignore` -- Node 24; build output ignores.
 - [x] `.github/workflows/deploy.yml` -- on push to `main` and `workflow_dispatch`; one `build` job running `npm ci`, lint, check, test, build and upload, then a `deploy` job (`needs: build`, environment `github-pages`); `concurrency: pages`.
-- [ ] GitHub Pages -- enable it with Actions as the source: `gh api -X POST repos/Franknoisemaker/drummer/pages -f build_type=workflow` (the default `GITHUB_TOKEN` can't do this through `enablement: true`).
+- [x] GitHub Pages -- enable it with Actions as the source: `gh api -X POST repos/Franknoisemaker/drummer/pages -f build_type=workflow` (the default `GITHUB_TOKEN` can't do this through `enablement: true`).
 
 **Acceptance Criteria:**
 - Given a clean clone on Node 22.12+ or 24, when `npm ci && npm run lint && npm run check && npm test && npm run build` runs, then every command exits 0 and `dist/` contains `manifest.webmanifest` and `sw.js`.
@@ -114,3 +114,5 @@ context:
 
 **Manual checks:**
 - Owner: open the URL in desktop Chrome and Safari, then Add to Home Screen on the iPad (10th gen); the app opens standalone on a dark DRUMMER screen.
+
+- 2026-12-05: Pages enabled (build_type workflow), pushed ba93242, deploy run succeeded; owner confirmed the iPad home-screen install opens standalone on the DRUMMER page.
