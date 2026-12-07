@@ -122,3 +122,5 @@ context:
 **Manual checks:**
 - `npm run dev`: at 1440×900 and 1180×820 in a desktop browser, compare against the Stitch mocks; no scrollbars.
 - Owner: after deploy, check the iPad home-screen app shows the full machine in landscape.
+
+- 2026-12-06: first CI run failed the 1180 top-bar overlap check (Linux font metrics ~2.5 px wider; local slack was ~7 px). Top-bar gap now scales `clamp(4px, 1.923cqw - 17.3px, 12px)`: ~5 px at 1180 (24.5 px slack), ~10 px at 1440 (unchanged). Lint tests warm up the Svelte parser in `beforeAll` to stop cold-start timeouts.

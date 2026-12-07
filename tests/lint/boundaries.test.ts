@@ -16,7 +16,10 @@ async function boundaryErrors(filePath: string, code: string) {
 
 describe('layer boundaries (AD-2)', () => {
   // The first lint loads the parsers and plugins; do it once outside the per-test timeout.
-  beforeAll(() => eslint.lintText('', { filePath: `${root}src/domain/probe.ts` }), 60_000)
+  beforeAll(async () => {
+    await eslint.lintText('', { filePath: `${root}src/domain/probe.ts` })
+    await eslint.lintText('<p>x</p>\n', { filePath: `${root}src/ui/App.svelte` })
+  }, 120_000)
 
   it.each([
     ['src/main.ts', './ui/App.svelte'],

@@ -20,7 +20,7 @@
 
 <header
   data-zone="top-bar"
-  class="flex shrink-0 items-center justify-between gap-(--bar-gap) rounded-md border border-outline bg-surface-panel px-(--bar-gap) py-gutter-2xs [--bar-gap:clamp(6px,0.7cqw,12px)]"
+  class="flex shrink-0 items-center justify-between gap-(--bar-gap) rounded-md border border-outline bg-surface-panel px-(--bar-gap) py-gutter-2xs [--bar-gap:clamp(4px,calc(1.923cqw-17.3px),12px)]"
 >
   <div class="flex shrink-0 items-center gap-(--bar-gap)">
     <button type="button" data-control="PLAY" aria-pressed="false" class="{button} bg-primary px-gutter-sm text-label-lg text-on-primary">

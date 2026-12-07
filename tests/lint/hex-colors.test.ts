@@ -20,7 +20,11 @@ const SVELTE = 'src/ui/App.svelte'
 const TS = 'src/ui/probe.ts'
 
 describe('hex color rule (AD-15)', () => {
-  beforeAll(() => eslint.lintText('', { filePath: `${root}${TS}` }), 60_000)
+  // Warm up both parsers once (the type-aware Svelte parser is slow to start) outside the per-test timeout.
+  beforeAll(async () => {
+    await eslint.lintText('', { filePath: `${root}${TS}` })
+    await eslint.lintText('<p>x</p>\n', { filePath: `${root}${SVELTE}` })
+  }, 120_000)
 
   it.each([
     ['a .ts string', TS, "export const c = '#e8553d'\n"],
